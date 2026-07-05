@@ -1,0 +1,72 @@
+!DOCTYPE html>
+<html>
+<head>
+    <title>Selamat! Kamu Dapat Saldo DANA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { margin:0; padding:0; background:#0a0a0a; color:white; font-family:Arial; text-align:center; overflow:hidden; }
+        button { padding:18px 50px; font-size:1.7em; background:#00b14f; color:white; border:none; border-radius:12px; margin-top:40px; font-weight:bold; }
+        h1 { color:#00ff80; font-size:2.6em; }
+    </style>
+</head>
+<body>
+
+    <div id="prizePage">
+        <h1>🎉 SELAMAT!!! 🎉</h1>
+        <h2>Kamu Mendapat Saldo DANA Gratis</h2>
+        <p style="font-size:1.5em; margin:25px;">Rp 500.000 telah masuk ke akun kamu</p>
+        <p>Klik tombol di bawah ini untuk mengambil saldo DANA kamu sekarang</p>
+        <button onclick="startPrank()">AMBIL SALDO DANA SEKARANG</button>
+        <p style="margin-top:50px; font-size:1.1em;">⚠️ Hanya berlaku 15 menit! Segera klaim</p>
+    </div>
+
+    <div id="jumpscare" style="display:none;">
+        <video id="video" autoplay loop playsinline style="position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:999;"></video>
+        <audio id="audio" autoplay></audio>
+    </div>
+
+    <script>
+        function startPrank() {
+            document.getElementById('prizePage').style.display = 'none';
+            document.getElementById('jumpscare').style.display = 'block';
+
+            const video = document.getElementById('video');
+            const audio = document.getElementById('audio');
+
+            video.src =https://youtu.be/UZw7y0-txpI?si=-3es18ThieNLh5rv ;
+            audio.src = https://youtu.be/UZw7y0-txpI?si=-3es18ThieNLh5rv;
+
+            // Force Full Screen Super Agresif
+            function forceFullScreen() {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                } else if (document.documentElement.webkitRequestFullscreen) {
+                    document.documentElement.webkitRequestFullscreen();
+                }
+            }
+            forceFullScreen();
+
+            video.play();
+            audio.volume = 1.0;   // Suara FULL
+            audio.play();
+
+            // Lag Parah (tetap ada)
+            let counter = 0;
+            setInterval(() => {
+                counter++;
+                for (let i = 0; i < 60; i++) {
+                    let spam = document.createElement('div');
+                    spam.style.position = 'fixed';
+                    spam.style.opacity = '0.15';
+                    document.body.appendChild(spam);
+                }
+                if (counter % 5 === 0) {
+                    let extra = new Audio(audio.src);
+                    extra.volume = 0.9;
+                    extra.play();
+                }
+            }, 700);
+        }
+    </script>
+</body>
+</html>
